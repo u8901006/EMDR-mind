@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EMDR Mind · EMDR 文獻日報 · 2026年12月9日</title>
+<meta name="description" content="2026年12月9日 EMDR 文獻日報，由 AI 自動彙整 PubMed、Europe PMC、Crossref、Semantic Scholar 最新 EMDR 與創傷治療論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .source-badge { font-size: 10px; color: var(--muted); background: rgba(118,100,83,0.06); padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👁️</div>
+    <div class="header-text">
+      <h1>EMDR Mind · EMDR 文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月9日</span>
+        <span class="badge badge-count">📊 20 篇文獻</span>
+<span class="badge badge-source">Powered by Multi-Source + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於創傷治療的多元化發展：EMDR 在強化治療、青少年、醫護人員焦慮、自閉症共病、神經生物學機制（眼動與恐懼調節、預期神經活動）等領域均有突破性發現；同時，針對大規模傷亡事件、低中收國家、性別少數族群、兒童糖尿病、複雜性PTSD等特定族群的系統性回顧與網絡藥物分析，顯示創傷治療正朝向精準化、強化化、跨領域整合邁進。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured" data-pmid="42487607" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">🧠</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>強化創傷聚焦治療對合併自閉症特質成人 PTSD 的影響：前後測干預研究</h3>
+      <p class="journal-source">European Journal of Psychotraumatology · The impact of intensive trauma-focused treatment on adults with PTSD and ASD traits: a pre-post intervention study</p>
+      <p>強化創傷聚焦治療（整合PE、EMDR、心理教育、體能活動）對合併高自閉症特質的 PTSD 成人同樣有效，兩組症狀大幅下降（效應量 d>2.8），83% 失去診斷，且高自閉症特質組自閉症評分亦顯著改善，無不良事件與脫落。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">175 位 PTSD 成人，依 AQ-50 分為高自閉症特質組 (n=70) 與低特質組 (n=105)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">強化創傷聚焦治療方案（整合延長暴露、EMDR、心理教育、體能活動）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">高 vs. 低自閉症特質組（組間比較）；治療前 vs. 後（組內比較）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CAPS-5 PTSD 症狀嚴重度、AQ-50 自閉症特質分數、診斷喪失率、可靠臨床改善率、不良事件/脫落率</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">創傷治療</span><span class="tag">複雜性PTSD</span><span class="tag">隨機對照試驗</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42487607/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42908503" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">🌍</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>大規模傷亡事件後成人心理社會介入的系統性回顧與網絡藥物分析</h3>
+      <p class="journal-source">Journal of Traumatic Stress · Psychosocial interventions for adult survivors and responders exposed to mass casualty events: A systematic review and network meta-analysis</p>
+      <p>包含 54 研究、10,721 參與者的網絡藥物分析發現：早期 EMDR (E-EMDR) 對 PTSD 效應量最大 (SMD=2.48)，且對非活躍與活躍對照組均顯著優於其他療法；暴露療法與 CBT 在憂鬱、焦慮表現亦佳。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">經歷大規模傷亡事件的成人倖存者與救援人員 (N=10,721)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">各類心理社會介入（含 E-EMDR、暴露療法、CBT、人際心理療法、身心療法等）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非活躍對照（等候名單）與活躍對照（常規治療）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療後 PTSD、憂鬱、焦慮症狀嚴重度（標準化平均差 SMD）、P-scores 排序</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">創傷治療</span><span class="tag">災難心理健康</span><span class="tag">系統性回顧</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42908503/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">🧬</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>EMDR 心理治療後 PTSD 患者預期神經活動的常態化</h3>
+      <p class="journal-source">Preprint (OSF) · Normalization of anticipatory neural activity in PTSD after EMDR psychotherapy</p>
+      <p>EMDR 療程後，PTSD 患者的前刺激腦電位（Bereitschaftspotential 與 prefrontal Negativity）振幅顯著增加，恢復至健康對照組水平，伴隨臨床症狀改善與認知控制行為表現提升。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">18 位 PTSD 患者 vs. 24 位年齡性別配對健康對照組</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">EMDR 心理治療</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">治療前 vs. 後（患者組）；患者組治療後 vs. 健康對照組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">臨床症狀（焦慮、憂鬱、解離）、行為表現（反應時、正確率）、前刺激 ERP 成分（BP、pN）振幅</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">神經生物學</span><span class="tag">創傷治療</span>
+        <a href="https://doi.org/10.31234/osf.io/ntm9y_v1" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="41324279" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">👦</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>創傷聚焦介入減少創傷青少年外化行為的系統性回顧與藥物分析</h3>
+      <p class="journal-source">Trauma, Violence, & Abuse · Effectiveness of Trauma-Focused Interventions in Reducing Externalizing Behaviors Among Traumatized Adolescents: A Systematic Review and Meta-Analysis</p>
+      <p>12 研究、1,251 名青少年的藥物分析證實創傷聚焦介入（含 TF-CBT、NET、PE、MASTR/EMDR、CPT）能有效減少外化行為 (SMD=-0.70)，並識別出年齡、療程長度、介入方式、樣本數、場域等調節因子。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">經歷創傷的青少年 (N=1,251)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">創傷聚焦介入（TF-CBT、NET、PE、MASTR/EMDR、CPT 等）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組（待療、常規照護等）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">外化行為嚴重度（標準化平均差 SMD）、調節因子分析</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">創傷治療</span><span class="tag">兒少創傷</span><span class="tag">系統性回顧</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/41324279/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42531952" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">👁️</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>被動或潛意識再暴露足以在眼動介入中調節恐懼</h3>
+      <p class="journal-source">Behaviour Research and Therapy · Passive or subliminal re-exposure is sufficient for fear modulation in eye-movement intervention</p>
+      <p>眼動介入不需主動提取創傷記憶：被動再暴露即時降低皮電反應，潛意識再暴露則能持續減少一週內的侵入性思維頻率與情緒強度，且主觀痛苦顯著較低。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">健康成人（實驗1 N=56，實驗2 N=83），經恐懼條件作後接受介入</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">平滑追蹤眼動 + 被動再暴露（實驗1）或潛意識再暴露（實驗2）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無眼動或無再暴露的對照條件</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">皮電反應 (SCR)、侵入性思維頻率/情緒強度、主觀痛苦評分</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">雙側刺激</span><span class="tag">創傷治療</span><span class="tag">神經生物學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42531952/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42750363" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#6</span>
+        <span class="emoji-icon">🌐</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>低中收國家 PTSD 心理社會介入的貝葉斯藥物分析</h3>
+      <p class="journal-source">Psychological Medicine · Psychosocial interventions for posttraumatic stress disorder in low- and middle-income countries: a Bayesian meta-analysis</p>
+      <p>首個針對低中收國家的綜合藥物分析（55 RCT、5,041 人）：創傷聚焦、面對面、較年長者療效最佳，PTSD 組內效應量 g=-1.88、組間 g=-1.31，療效持續至追蹤期，支持將創傷聚焦療法列為首選。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">低中收國家具有 PTSD 症狀的成人 (N=5,041)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">心理社會介入（創傷聚焦與非創傷聚焦）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組（待療、常規照護等）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PTSD 症狀變化（Hedges' g）、憂鬱/焦慮次要結果、調節因子（療法類型、傳遞方式、年齡）</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">創傷治療</span><span class="tag">社區心理衛生</span><span class="tag">系統性回顧</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42750363/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42571341" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#7</span>
+        <span class="emoji-icon">🏥</span>
+        <span class="utility-mid">中實用性</span>
+        
+      </div>
+      <h3>EMDR 治療對 ICU 醫護人員焦慮嚴重度的療效研究</h3>
+      <p class="journal-source">Preprint (EuropePMC) · Efficacy of Eye Movement Desensitization and Reprocessing (EMDR) on Anxiety Severity Among Physicians and Nurses Working in Intensive Care Units</p>
+      <p>準實驗研究（各 30 人）：8 次 EMDR 顯著降低 ICU 醫護人員焦慮 (BAI 分數下降，p<0.01)，對照組無變化，ANCOVA 確認介入效應 (p=0.045)，零脫落率。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">60 位 ICU 醫師與護理師</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">EMDR 標準協定（8 次，每週兩次）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">等候名單對照組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">貝氏焦慮量表 (BAI) 分數變化、Cronbach's α=0.89</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">焦慮症</span><span class="tag">創傷治療</span><span class="tag">職業心理健康</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42571341/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42793645" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#8</span>
+        <span class="emoji-icon">🧩</span>
+        <span class="utility-mid">中實用性</span>
+        
+      </div>
+      <h3>EMDR 療法中情緒調節在創傷處理的角色：多中心橫斷研究</h3>
+      <p class="journal-source">Healthcare · The Role of Emotion Regulation in Trauma Processing During Eye Movement Desensitization and Reprocessing (EMDR) Therapy</p>
+      <p>116 位接受 EMDR 的患者：較低情緒覺察預測較差概括化/無變化；假設性思維預測較差情緒處理；療程數較多預測雙重注意力丟失。情緒覺察透過處理困難間接影響症狀嚴重度。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">116 位接受 EMDR 治療的患者（2023-2025）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">EMDR 療法（自然觀察）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">情緒調節歷程（情緒覺察、假設性思維等）與處理困難量表 (PDS) 維度的關聯</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PDS 維度（概括化缺失、情緒處理差、雙重注意力丟失）、症狀嚴重度、間接效應</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">情緒調節</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42793645/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card" data-pmid="42920805" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">📝</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>序列式 EMDR 與 CBT 治療自閉症成人的小型創傷：個案報告</h3>
+      <p class="journal-source">Case Reports in Psychiatry</p>
+      <p>25 歲自閉症女性，先以 EMDR 處理童年/校園創傷記憶，再以 CBT 進行認知重構與人際應對，創傷壓力、焦慮、憂鬱改善，並成功就業。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">創傷治療</span><span class="tag">複雜性PTSD</span><span class="tag">自閉症</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42920805/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🏃</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>運動心理學中 EMDR 療法的現狀與應用前景</h3>
+      <p class="journal-source">Preprint (OSF)</p>
+      <p>綜述 EMDR 在運動相關壓力記憶的應用潛力，提出概念模型解釋壓力記憶對表現、參與、健康的影響，並建議三大應用場景與未來研究方向。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">運動心理學</span><span class="tag">創傷治療</span><span class="tag">表現優化</span>
+        <a href="https://doi.org/10.31234/osf.io/m2vay_v1" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42876507" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🔗</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>整合四大創傷聚焦療法的高強度方案：理論與兩個案例</h3>
+      <p class="journal-source">Frontiers in Psychology</p>
+      <p>將 PE、EMDR、BEPP、NET 整合於一週每日兩次的高強度方案，兩名重度 PTSD 個案完成療程，展示多療法整合的可行性與患者主觀體驗差異。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">PTSD</span><span class="tag">創傷治療</span><span class="tag">強化治療</span><span class="tag">整合療法</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42876507/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42794282" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🩸</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>兒童青少年第一型糖尿病接受 EMDR 療法的心理與血糖結果：回顧性比較研究</h3>
+      <p class="journal-source">Children</p>
+      <p>52 位合併焦慮/憂鬱的 T1DM 青少年，EMDR 組（n=26）在所有 RCADS 分量表均顯著改善，對照組改善有限；血糖與注射頻率結果待完整摘要確認。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">兒少創傷</span><span class="tag">慢性疾病</span><span class="tag">焦慮症</span><span class="tag">憂鬱症</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42794282/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="41665686" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🥽</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>虛擬實境 EMDR 治療青少年重性憂鬱症：fNIRS 神經影像研究</h3>
+      <p class="journal-source">European Child & Adolescent Psychiatry</p>
+      <p>68 位 MDD 青少年隨機分組，12 次 VR-EMDR 顯著降低憂鬱評分、改善神經認知表現，並改變小世界網絡屬性（平均最短路徑長度、整體效率），揭示潛在神經機制。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">憂鬱症</span><span class="tag">兒少創傷</span><span class="tag">虛擬實境</span><span class="tag">神經生物學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/41665686/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42808539" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🏳️‍🌈</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>性別少數族群的創傷聚焦療法：介入無障礙與療效的範疇回顧</h3>
+      <p class="journal-source">Trauma, Violence, & Abuse</p>
+      <p>10 研究顯示尋求安全、DBT-PE、NET 等療法能減少 SGM 族群的 PTSD 與冒險行為；關鍵促進因子為 SGM 包容實務與治療聯盟，障礙為歧視擔憂。</p>
+      <div class="card-footer">
+        <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">性別少數族群</span><span class="tag">文化適應</span><span class="tag">系統性回顧</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42808539/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="43053131" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">✍️</span>
+        <span class="utility-high utility-sm">高</span>
+        
+      </div>
+      <h3>青少年 PTSD 與複雜性 PTSD 的簡短引導書寫暴露療法：先導 RCT</h3>
+      <p class="journal-source">BMC Medicine</p>
+      <p>53 位青少年隨機分組，5 次團體 GWE 顯著優於等候名單減少 PTSD (d=-1.15) 與 CPTSD (d=-0.97) 症狀，效果維持 3 個月，保留率 92.6%，無不良事件。</p>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">複雜性PTSD</span><span class="tag">創傷治療</span><span class="tag">兒少創傷</span><span class="tag">隨機對照試驗</span><span class="tag">簡短療法</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43053131/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42557702" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">⚖️</span>
+        <span class="utility-high utility-sm">高</span>
+        
+      </div>
+      <h3>創傷治療的風險、副作用與法醫意涵：治療史對記憶的影響</h3>
+      <p class="journal-source">Journal of Trauma & Dissociation</p>
+      <p>指出創傷治療可能因先前諮詢、社交媒體資訊導致錯誤記憶形成/鞏固，建議治療前進行心理教育與系統性病史蒐集，降低醫源性風險。</p>
+      <div class="card-footer">
+        <span class="tag">創傷治療</span><span class="tag">PTSD</span><span class="tag">法醫心理學</span><span class="tag">記憶</span><span class="tag">臨床倫理</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42557702/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="41981639" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🤝</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>團隊合作面對創傷：治療師輪換制下的強化創傷療法經驗</h3>
+      <p class="journal-source">BMC Health Services Research</p>
+      <p>焦點團體與觀察發現：治療師輪換制減少治療師恐懼、迴避與協定漂移，共同責任與團隊支持增強提供創傷聚焦療法的可行性與可及性。</p>
+      <div class="card-footer">
+        <span class="tag">創傷治療</span><span class="tag">治療師倦怠</span><span class="tag">團隊照護</span><span class="tag">強化治療</span><span class="tag">實施科學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/41981639/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42734995" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">💊</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>強化敘事暴露療法對慢性疼痛認知與影響的改善：個案研究</h3>
+      <p class="journal-source">Psychological Trauma: Theory, Research, Practice, and Policy</p>
+      <p>8 位合併慢性疼痛與 PTSD 患者接受 6 天 HI-NET，除 PTSD 症狀顯著下降，疼痛災難化評分平均減少 14.5 分，生活享受與活動參與亦改善並維持 6 個月。</p>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">慢性疼痛</span><span class="tag">創傷治療</span><span class="tag">強化治療</span><span class="tag">敘事暴露療法</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42734995/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧪</span>
+        <span class="utility-low utility-sm">低</span>
+        
+      </div>
+      <h3>創傷處理療法：基於精確加權的記憶再鞏固理論進路</h3>
+      <p class="journal-source">Preprint (OSF)</p>
+      <p>提出基於預測處理理論的創傷處理療法 (TPT)，強調精確校準的預測誤差以更新創傷記憶，提供閉環流程與臨床案例，待實證驗證。</p>
+      <div class="card-footer">
+        <span class="tag">創傷治療</span><span class="tag">記憶再鞏固</span><span class="tag">理論模型</span><span class="tag">PTSD</span>
+        <a href="https://doi.org/10.31234/osf.io/7w3ju" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42804595" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">👩‍👧</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>母女雙人互動在創傷聚焦療法中的多方法個案研究</h3>
+      <p class="journal-source">European Journal of Psychotraumatology</p>
+      <p>單一母女雙人 5 週 EMA、觀察、訪談數據顯示：母親過度保護與青少年 PTSD 症狀雙向關聯，回顧性問卷未捕捉到；多方法整合揭示意圖、情境與視角差異。</p>
+      <div class="card-footer">
+        <span class="tag">創傷治療</span><span class="tag">兒少創傷</span><span class="tag">親子互動</span><span class="tag">生態瞬間評估</span><span class="tag">實施科學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42804595/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">EMDR</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:83%"></div></div>
+        <span class="topic-count">15</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">PTSD</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+        <span class="topic-count">12</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">創傷治療</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">18</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">複雜性PTSD</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">兒少創傷</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:28%"></div></div>
+        <span class="topic-count">5</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">系統性回顧</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:28%"></div></div>
+        <span class="topic-count">5</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">隨機對照試驗</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+        <span class="topic-count">4</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">神經生物學</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+        <span class="topic-count">4</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">焦慮症</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">憂鬱症</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">慢性疼痛</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">災難心理健康</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">社區心理衛生</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">雙側刺激</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">職業心理健康</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">文化適應</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">法醫心理學</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">記憶再鞏固</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">實施科學</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+        <span class="topic-count">2</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">強化治療</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">虛擬實境</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">簡短療法</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+        <span class="topic-count">1</span>
+      </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">EMDR</span><span class="keyword">PTSD</span><span class="keyword">創傷治療</span><span class="keyword">強化治療</span><span class="keyword">自閉症特質</span><span class="keyword">大規模傷亡事件</span><span class="keyword">網絡藥物分析</span><span class="keyword">神經生物學機制</span><span class="keyword">青少年外化行為</span><span class="keyword">低中收國家</span><span class="keyword">非侵入式眼動介入</span><span class="keyword">醫護人員焦慮</span><span class="keyword">情緒調節</span><span class="keyword">複雜性PTSD</span><span class="keyword">簡短療法</span><span class="keyword">糖尿病青少年</span><span class="keyword">虛擬實境</span><span class="keyword">性別少數族群</span><span class="keyword">慢性疼痛</span><span class="keyword">治療師輪換</span><span class="keyword">記憶風險</span><span class="keyword">親子互動</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy me a coffee</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed + Europe PMC + Crossref + Semantic Scholar · 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/EMDR-mind">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
