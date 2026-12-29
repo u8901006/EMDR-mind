@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EMDR Mind · EMDR 文獻日報 · 2026年12月29日</title>
+<meta name="description" content="2026年12月29日 EMDR 文獻日報，由 AI 自動彙整 PubMed、Europe PMC、Crossref、Semantic Scholar 最新 EMDR 與創傷治療論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .source-badge { font-size: 10px; color: var(--muted); background: rgba(118,100,83,0.06); padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👁️</div>
+    <div class="header-text">
+      <h1>EMDR Mind · EMDR 文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月29日</span>
+        <span class="badge badge-count">📊 17 篇文獻</span>
+<span class="badge badge-source">Powered by Multi-Source + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">文獻整體呈現創傷治療領域的多元化發展，EMDR 在非傳統創傷（如偏竇）與併存情緒障礙的 PTSD 研究中顯現新應用，同時亦有大量非 EMDR 與創傷相關的工程、材料與健康科學研究湧入，顯示跨領域應用興起。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured" data-pmid="43247470" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">🧠</span>
+        <span class="utility-mid">中實用性</span>
+        
+      </div>
+      <h3>Clinical characteristics and observational outcomes of EMDR in women with primary vaginismus: a retrospective case series.</h3>
+      <p class="journal-source">EuropePMC · Clinical characteristics and observational outcomes of EMDR in women with primary vaginismus: a retrospective case series.</p>
+      <p>在女性原發性陰竇症患者中，結合EMDR、教養與放鬆的多模式介入顯著改善性功能與主觀困擾，SUD 降至0、VOC 達7，顯示EMDR可作為治療非直接性創傷相關陰竇症之潛在選項。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">14 位原發性陰竇症女性</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">結構化EMDR 心理治療（14/18 位完成治療）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組（個案系列研究）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">性功能顯著改善，SUD 零分、VOC 達標，證實創傷相關處理可延伸至非直接性創傷</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">創傷治療</span><span class="tag">陰竇症</span><span class="tag">女性健康</span><span class="tag">多模式介入</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43247470/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42906525" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">🫡</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>Treatment of PTSD in the military health system: Which patients receive evidence based psychotherapy?</h3>
+      <p class="journal-source">Psychiatry research · Treatment of PTSD in the military health system: Which patients receive evidence based psychotherapy?</p>
+      <p>解析軍方醫療系統中 PTSD 者接受證據為本心理治療的預測因子，發現總治療時數、軍種及併存情緒障礙為關鍵預測項，51.3% 病患啟動 EBP，但僅 7.5% 達到適量治療，暴露出系統性障礙。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">3,459 位軍中 PTSD 診斷病患</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">長期暴露、認知處理、EMDR 等證據為本心理治療</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組（觀察性研究）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">EMDR 納入 EBP 範疇，但實際接受治療比例極低，主要受總時數、軍種與情緒併存影響</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">EMDR</span><span class="tag">軍中心理健康</span><span class="tag">證據為本治療</span><span class="tag">併存情緒障礙</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42906525/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="42903455" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">⚠️</span>
+        <span class="utility-high">高實用性</span>
+        
+      </div>
+      <h3>A Case of Complex Post-Traumatic Stress Disorder Manifesting With Psychogenic Non-Epileptic Seizures.</h3>
+      <p class="journal-source">EuropePMC · A Case of Complex Post-Traumatic Stress Disorder Manifesting With Psychogenic Non-Epileptic Seizures.</p>
+      <p>複雜性 PTSD 與 psychogenic non-epileptic seizures (PNES) 的關聯被強調，未識別此一關聯可能導致誤診與不當治療，臨床應高度重視創傷史在 PNES 鑑別診斷中的角色。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">合併 PNES 的複雜性 PTSD 病患</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未載明具體治療（病例報告）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提醒臨床醫生在 PNES 鑑別時務必審視創傷史，避免多藥療誤</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">複雜性PTSD</span><span class="tag">PNES</span><span class="tag">誤診</span><span class="tag">創傷與神經學交疊</span><span class="tag">臨床警示</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42903455/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="43030429" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">👤</span>
+        <span class="utility-mid">中實用性</span>
+        
+      </div>
+      <h3>Obsessive-Compulsive Personality Disorder Symptoms in Veterans Receiving Posttraumatic Stress Disorder Specialty Care.</h3>
+      <p class="journal-source">EuropePMC · Obsessive-Compulsive Personality Disorder Symptoms in Veterans Receiving Posttraumatic Stress Disorder Specialty Care.</p>
+      <p>退伍軍人 PTSD 特殊照護中 OCPD 特徵與 PTSD 重症顯顯正相關，尤其 maladaptive perfectionism 与情緒過度控制與 PTSD 程度最強相關，提示需同步評估人格特徵。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">99 位接受 PTSD 特殊照護的退伍軍人</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">未載明具體治療（觀察性回顧研究）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">OCPD 特徵（特別是完美主義與情緒過度控制）與 PTSD 症狀負擔顯著相關，建議臨床上同步關注</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">OCPD</span><span class="tag">退伍軍人</span><span class="tag">人格障礙</span><span class="tag">相關性研究</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43030429/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">🔬</span>
+        <span class="utility-mid">中實用性</span>
+        
+      </div>
+      <h3>Autonomic nervous system as a key modulator in stress-related inflammatory bowel disease: Mechanisms and therapeutic implications</h3>
+      <p class="journal-source">World Journal of Gastroenterology · Autonomic nervous system as a key modulator in stress-related inflammatory bowel disease: Mechanisms and therapeutic implications</p>
+      <p>審視自主神經系統在壓力相關腸炎病理中的調節角色，探討交感與迷走途徑對腸壁屏障、免疫反應與發炎活性之影響，ANS 導向治療（如β受體阻斷、迷走神經刺激）作為 IBD 精準介入潛力大。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">IBD 病患（心理壓力背景）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">ANS 導向治療（β受體阻斷、迷走神經刺激等）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統 IBD 治療對比</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">ANS 調節對腸炎活性具顯著影響，具備治療潛力但仍為機制探討階段</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">IBD</span><span class="tag">自神經系統</span><span class="tag">壓力</span><span class="tag">治療啟示</span><span class="tag">迷走神經刺激</span>
+        <a href="https://doi.org/10.3748/wjg.123982" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#6</span>
+        <span class="emoji-icon">📚</span>
+        <span class="utility-low">低實用性</span>
+        
+      </div>
+      <h3>Investigating mental rehearsal’s applicability in guiding e-learning of eye examination skills during the pandemic – Part II (IMAGINE-II)</h3>
+      <p class="journal-source">The Asia Pacific Scholar · Investigating mental rehearsal’s applicability in guiding e-learning of eye examination skills during the pandemic – Part II (IMAGINE-II)</p>
+      <p>比較心理練習(GMR)與實體練習(GPP)教學瞳孔檢查技能，兩者無顯著差異，GMR 可作為輔助教學方式，其中心理成像能力隨練習改善。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">53 位預臨床醫學生</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">引導心理練習(GMR) vs. 引導實體練習(GPP)</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">GPP 組別</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">GMR 非顯著差異於 GPP，但可作為臨床技能教學之輔助工具</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">心理練習</span><span class="tag">技能教學</span><span class="tag">瞳孔檢查</span><span class="tag">GMR</span><span class="tag">教育應用</span>
+        <a href="https://doi.org/10.29060/taps.2027-12-1/oa3941" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured" data-pmid="" data-doi="">
+      <div class="card-header">
+        <span class="rank-badge">#7</span>
+        <span class="emoji-icon">🤸</span>
+        <span class="utility-low">低實用性</span>
+        
+      </div>
+      <h3>Phase-Specific Kinematic Characteristics and Movement Organization in Female Artistic Gymnastics Vault: An Exploratory Video-Based Case Analysis</h3>
+      <p class="journal-source">Crossref · Phase-Specific Kinematic Characteristics and Movement Organization in Female Artistic Gymnastics Vault: An Exploratory Video-Based Case Analysis</p>
+      <p>女性體操跳馬不同階段之運動軌跡與協調模式分析，奧運級運動員右膝第一飛行階段膝關節伸展顯著優於國級，揭示了高水平表現之生物力學特質。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">5 位不同年級女體操選手</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">視頻生物力學分析</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">組別比較（奧運 vs. 國級）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">揭示奧運級在特定階段的優越運動模式，具有參考意義</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">體力運動</span><span class="tag">生物力學</span><span class="tag">體操</span><span class="tag">運動協調</span><span class="tag">無創傷關聯</span>
+        <a href="https://doi.org/10.53905/inspiree.81-243" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card" data-pmid="42906525" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🫡</span>
+        <span class="utility-high utility-sm">高</span>
+        
+      </div>
+      <h3>Treatment of PTSD in the military health system: Which patients receive evidence based psychotherapy?</h3>
+      <p class="journal-source">Psychiatry research</p>
+      <p>解析軍方醫療系統中 PTSD 者接受證據為本心理治療的預測因子，發現總治療時數、軍種及併存情緒障礙為關鍵預測項，51.3% 病患啟動 EBP，但僅 7.5% 達到適量治療，暴露出系統性障礙。</p>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">EMDR</span><span class="tag">軍中心理健康</span><span class="tag">證據為本治療</span><span class="tag">併存情緒障礙</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42906525/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="43247470" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧠</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Clinical characteristics and observational outcomes of EMDR in women with primary vaginismus: a retrospective case series.</h3>
+      <p class="journal-source">EuropePMC</p>
+      <p>在女性原發性陰竇症患者中，結合EMDR、教養與放鬆的多模式介入顯著改善性功能與主觀困擾，SUD 降至0、VOC 達7，顯示EMDR可作為治療非直接性創傷相關陰竇症之潛在選項。</p>
+      <div class="card-footer">
+        <span class="tag">EMDR</span><span class="tag">創傷治療</span><span class="tag">陰竇症</span><span class="tag">女性健康</span><span class="tag">多模式介入</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43247470/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42903455" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">⚠️</span>
+        <span class="utility-high utility-sm">高</span>
+        
+      </div>
+      <h3>A Case of Complex Post-Traumatic Stress Disorder Manifesting With Psychogenic Non-Epileptic Seizures.</h3>
+      <p class="journal-source">EuropePMC</p>
+      <p>複雜性 PTSD 與 psychogenic non-epileptic seizures (PNES) 的關聯被強調，未識別此一關聯可能導致誤診與不當治療，臨床應高度重視創傷史在 PNES 鑑別診斷中的角色。</p>
+      <div class="card-footer">
+        <span class="tag">複雜性PTSD</span><span class="tag">PNES</span><span class="tag">誤診</span><span class="tag">創傷與神經學交疊</span><span class="tag">臨床警示</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42903455/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="43030429" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">👤</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Obsessive-Compulsive Personality Disorder Symptoms in Veterans Receiving Posttraumatic Stress Disorder Specialty Care.</h3>
+      <p class="journal-source">EuropePMC</p>
+      <p>退伍軍人 PTSD 特殊照護中 OCPD 特徵與 PTSD 重症顯顯正相關，尤其 maladaptive perfectionism 与情緒過度控制與 PTSD 程度最強相關，提示需同步評估人格特徵。</p>
+      <div class="card-footer">
+        <span class="tag">PTSD</span><span class="tag">OCPD</span><span class="tag">退伍軍人</span><span class="tag">人格障礙</span><span class="tag">相關性研究</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43030429/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🔬</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Autonomic nervous system as a key modulator in stress-related inflammatory bowel disease: Mechanisms and therapeutic implications</h3>
+      <p class="journal-source">World Journal of Gastroenterology</p>
+      <p>審視自主神經系統在壓力相關腸炎病理中的調節角色，探討交感與迷走途徑對腸壁屏障、免疫反應與發炎活性之影響，ANS 導向治療（如β受體阻斷、迷走神經刺激）作為 IBD 精準介入潛力大。</p>
+      <div class="card-footer">
+        <span class="tag">IBD</span><span class="tag">自神經系統</span><span class="tag">壓力</span><span class="tag">治療啟示</span><span class="tag">迷走神經刺激</span>
+        <a href="https://doi.org/10.3748/wjg.123982" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">📚</span>
+        <span class="utility-low utility-sm">低</span>
+        
+      </div>
+      <h3>Investigating mental rehearsal’s applicability in guiding e-learning of eye examination skills during the pandemic – Part II (IMAGINE-II)</h3>
+      <p class="journal-source">The Asia Pacific Scholar</p>
+      <p>比較心理練習(GMR)與實體練習(GPP)教學瞳孔檢查技能，兩者無顯著差異，GMR 可作為輔助教學方式，其中心理成像能力隨練習改善。</p>
+      <div class="card-footer">
+        <span class="tag">心理練習</span><span class="tag">技能教學</span><span class="tag">瞳孔檢查</span><span class="tag">GMR</span><span class="tag">教育應用</span>
+        <a href="https://doi.org/10.29060/taps.2027-12-1/oa3941" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">🤸</span>
+        <span class="utility-low utility-sm">低</span>
+        
+      </div>
+      <h3>Phase-Specific Kinematic Characteristics and Movement Organization in Female Artistic Gymnastics Vault: An Exploratory Video-Based Case Analysis</h3>
+      <p class="journal-source">Crossref</p>
+      <p>女性體操跳馬不同階段之運動軌跡與協調模式分析，奧運級運動員右膝第一飛行階段膝關節伸展顯著優於國級，揭示了高水平表現之生物力學特質。</p>
+      <div class="card-footer">
+        <span class="tag">體力運動</span><span class="tag">生物力學</span><span class="tag">體操</span><span class="tag">運動協調</span><span class="tag">無創傷關聯</span>
+        <a href="https://doi.org/10.53905/inspiree.81-243" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42899065" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">✈️</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Aviophobia and its relationship to stress and epileptic-like symptoms: a narrative review.</h3>
+      <p class="journal-source">EuropePMC</p>
+      <p>提供 aviophobia（害怕飛行）之最新證據綜述，討論其與壓力及可能的癲癇樣症狀關聯，並探討未來治療方向，包括創傷經驗與 limbic 活動之可能連結。</p>
+      <div class="card-footer">
+        <span class="tag">恐懼症</span><span class="tag">應激</span><span class="tag">癲癇樣症狀</span><span class="tag">敘述性綜述</span><span class="tag">治療視角</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42899065/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">👁️</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Effectiveness of IOP reduction and glaucoma medication reduction after micropulse transscleral laser therapy</h3>
+      <p class="journal-source">International Journal of Ophthalmology</p>
+      <p>MPTLT 在各類型青光眼患者中有效控制眼壓並減少藥物依賴，安全性良好，可作為長期 IOP 控制選項。</p>
+      <div class="card-footer">
+        <span class="tag">青光眼</span><span class="tag">眼壓降低</span><span class="tag">藥物減量</span><span class="tag">微脈衝激光</span><span class="tag">治療有效</span>
+        <a href="https://doi.org/10.18240/ijo.2027.01.13" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card" data-pmid="42899065" data-doi="">
+      <div class="card-header-row">
+        <span class="emoji-sm">✈️</span>
+        <span class="utility-mid utility-sm">中</span>
+        
+      </div>
+      <h3>Aviophobia and its relationship to stress and epileptic-like symptoms: a narrative review.</h3>
+      <p class="journal-source">EuropePMC</p>
+      <p>提供 aviophobia（害怕飛行）之最新證據綜述，討論其與壓力及可能的癲癇樣症狀關聯，並探討未來治療方向，包括創傷經驗與 limbic 活動之可能連結。</p>
+      <div class="card-footer">
+        <span class="tag">恐懼症</span><span class="tag">應激</span><span class="tag">癲癇樣症狀</span><span class="tag">敘述性綜述</span><span class="tag">治療視角</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42899065/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+      <div class="topic-row">
+        <span class="topic-name">EMDR</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">3</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">PTSD</span>
+        <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+        <span class="topic-count">3</span>
+      </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">EMDR</span><span class="keyword">PTSD</span><span class="keyword">創傷治療</span><span class="keyword">雙側刺激</span><span class="keyword">複雜性PTSD</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy me a coffee</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed + Europe PMC + Crossref + Semantic Scholar · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/EMDR-mind">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
